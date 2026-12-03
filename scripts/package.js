@@ -5,5 +5,5 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 
 const root = path.join(__dirname, '..');
-const vsix = path.join(root, `focus-${require('../package.json').version}.vsix`);
-execFileSync('npx', ['vsce', 'package', '--skip-license', '-o', vsix], { cwd: root, stdio: 'inherit' });
+const vsix = path.join(root, `focus-sounds-adhd-${require('../package.json').version}.vsix`);
+execFileSync('npx', ['vsce', 'package', '-o', vsix], { cwd: root, stdio: 'inherit' });

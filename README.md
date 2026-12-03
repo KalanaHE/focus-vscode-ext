@@ -1,4 +1,4 @@
-# Focus
+# Focus Sounds for ADHD
 
 **Calm, real background sounds that help you focus while you code, built for ADHD.**
 
@@ -86,7 +86,7 @@ Choose **Choose a sound file...** in the Sound dropdown to loop any MP3 or WAV o
 | `focus.maxVolume` | `0.5` | Hard cap (0-1) for everything Focus plays |
 | `focus.doNotDisturb` | `true` | Turn on Do Not Disturb while Focus is on |
 | `focus.customSound` | `""` | The audio file used as **My sound file** |
-| `focus.themeShift` | `false` | Opt in to switching color and icon theme while Focus is on (`focus.modeThemes`) |
+| `focus.themeShift` | `false` | Opt in to switching color and icon theme while Focus is on (`focus.modeThemes`). The default themes come from the One Dark Pro, Atom One Dark and Material Icon Theme extensions, which you install yourself; a missing theme is skipped. |
 
 VS Code lets extensions *toggle* Do Not Disturb but not read it. If you keep it on all the time, set `focus.doNotDisturb` to `false`.
 
@@ -123,12 +123,16 @@ The recordings are by Joseph Sardin, [BigSoundBank](https://bigsoundbank.com), r
 [Sigh by the nose](https://bigsoundbank.com/sigh-by-the-nose-s1404.html) ·
 [Sigh by the mouth](https://bigsoundbank.com/sigh-by-the-mouth-s1405.html)
 
+## License
+
+The code is [MIT licensed](https://github.com/KalanaHE/focus-vscode-ext/blob/main/LICENSE). The recordings are CC0 (see Credits).
+
 ## Development
 
 ```bash
 npm install
 npm test                       # builds, then runs the unit tests
-npm run package                # builds focus-<version>.vsix (README images link to this repo)
+npm run package                # builds focus-sounds-adhd-<version>.vsix (README images link to this repo)
 node scripts/render-guide.js   # re-renders media/guide/ (macOS, Google Chrome, ffmpeg)
 node scripts/probe-audio.mjs   # plays every sound in headless Chrome and checks each loop
 python3 scripts/make-sounds.py <downloads>  # rebuilds media/sounds from the BigSoundBank files

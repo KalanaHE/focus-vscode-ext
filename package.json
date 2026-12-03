@@ -1,11 +1,11 @@
 {
-  "name": "focus",
-  "displayName": "Focus",
+  "name": "focus-sounds-adhd",
+  "displayName": "Focus Sounds for ADHD",
   "description": "Calm, real background sounds that help you focus while you code, built for ADHD. Two quick questions, one switch: Focus picks a research-backed sound, quiets notifications and fades when you leave VS Code.",
   "version": "0.11.0",
-  "publisher": "local",
+  "publisher": "KalanaHE",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "engines": {
     "vscode": "^1.147.0"
   },
@@ -223,11 +223,6 @@
     "typescript": "^5.6.0"
   },
   "icon": "media/icon.png",
-  "extensionPack": [
-    "zhuangtongfa.material-theme",
-    "akamud.vscode-theme-onedark",
-    "PKief.material-icon-theme"
-  ],
   "galleryBanner": {
     "color": "#1f2a24",
     "theme": "dark"
