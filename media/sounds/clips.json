@@ -1,0 +1,23 @@
+{
+  "breath-in": {
+    "file": "breath-in.mp3",
+    "seconds": 2.0,
+    "title": "Sigh by the nose (first breath in)",
+    "page": "https://bigsoundbank.com/sigh-by-the-nose-s1404.html",
+    "license": "CC0"
+  },
+  "breath-top": {
+    "file": "breath-top.mp3",
+    "seconds": 1.0,
+    "title": "Sigh by the nose (second, top-up breath in)",
+    "page": "https://bigsoundbank.com/sigh-by-the-nose-s1404.html",
+    "license": "CC0"
+  },
+  "breath-out": {
+    "file": "breath-out.mp3",
+    "seconds": 5.0,
+    "title": "Sigh by the mouth (long breath out)",
+    "page": "https://bigsoundbank.com/sigh-by-the-mouth-s1405.html",
+    "license": "CC0"
+  }
+}

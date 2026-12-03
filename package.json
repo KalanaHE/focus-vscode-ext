@@ -1,0 +1,243 @@
+{
+  "name": "focus",
+  "displayName": "Focus",
+  "description": "Calm, real background sounds that help you focus while you code, built for ADHD. Two quick questions, one switch: Focus picks a research-backed sound, quiets notifications and fades when you leave VS Code.",
+  "version": "0.11.0",
+  "publisher": "local",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.147.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "focus",
+    "adhd",
+    "background sounds",
+    "ambient sound",
+    "white noise",
+    "pink noise",
+    "rain",
+    "ocean",
+    "concentration",
+    "productivity",
+    "deep work"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "focus.toggle",
+        "title": "Turn On or Off",
+        "category": "Focus"
+      },
+      {
+        "command": "focus.start",
+        "title": "Turn On",
+        "category": "Focus"
+      },
+      {
+        "command": "focus.stop",
+        "title": "Turn Off",
+        "category": "Focus"
+      },
+      {
+        "command": "focus.showPanel",
+        "title": "Show Panel",
+        "category": "Focus"
+      },
+      {
+        "command": "focus.loudnessCheck",
+        "title": "Check Loudness",
+        "category": "Focus"
+      },
+      {
+        "command": "focus.dismissTip",
+        "title": "Dismiss Tip",
+        "category": "Focus"
+      },
+      {
+        "command": "focus.loudnessDone",
+        "title": "Finish Loudness Check",
+        "category": "Focus"
+      },
+      {
+        "command": "focus.openSource",
+        "title": "Open Source Paper",
+        "category": "Focus"
+      },
+      {
+        "command": "focus.chooseSoundFile",
+        "title": "Choose Sound File",
+        "category": "Focus"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "focusSprints",
+          "title": "Focus",
+          "icon": "media/focus.svg"
+        }
+      ]
+    },
+    "views": {
+      "focusSprints": [
+        {
+          "type": "webview",
+          "id": "focus.player",
+          "name": "Focus"
+        }
+      ]
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "focus.dismissTip",
+          "when": "false"
+        },
+        {
+          "command": "focus.loudnessDone",
+          "when": "false"
+        },
+        {
+          "command": "focus.openSource",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Focus",
+      "properties": {
+        "focus.volume": {
+          "type": "number",
+          "default": 0.35,
+          "minimum": 0,
+          "maximum": 1
+        },
+        "focus.maxVolume": {
+          "type": "number",
+          "default": 0.5,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Hard cap (0–1) for anything the extension plays: generated sound, your own music and the loudness check."
+        },
+        "focus.doNotDisturb": {
+          "type": "boolean",
+          "default": true,
+          "description": "Turn on Do Not Disturb while Focus is on, and back off when you turn Focus off."
+        },
+        "focus.themeShift": {
+          "type": "boolean",
+          "default": false,
+          "description": "Off by default. When on, Focus switches your color theme and file icon theme while it is on (focus.modeThemes), and restores yours when you turn it off."
+        },
+        "focus.modeThemes": {
+          "type": "object",
+          "default": {
+            "deep": {
+              "colorTheme": "One Dark Pro Darker",
+              "iconTheme": "vs-minimal"
+            },
+            "play": {
+              "colorTheme": "Atom One Dark",
+              "iconTheme": "material-icon-theme"
+            },
+            "night": {
+              "colorTheme": "One Dark Pro Night Flat",
+              "iconTheme": "vs-minimal"
+            }
+          },
+          "properties": {
+            "deep": {
+              "type": "object",
+              "properties": {
+                "colorTheme": {
+                  "type": "string",
+                  "description": "Color theme name as in workbench.colorTheme. Empty = keep yours."
+                },
+                "iconTheme": {
+                  "type": "string",
+                  "description": "File icon theme id as in workbench.iconTheme (for example vs-minimal, material-icon-theme). Empty = keep yours."
+                }
+              },
+              "additionalProperties": false
+            },
+            "play": {
+              "type": "object",
+              "properties": {
+                "colorTheme": {
+                  "type": "string",
+                  "description": "Color theme name as in workbench.colorTheme. Empty = keep yours."
+                },
+                "iconTheme": {
+                  "type": "string",
+                  "description": "File icon theme id as in workbench.iconTheme (for example vs-minimal, material-icon-theme). Empty = keep yours."
+                }
+              },
+              "additionalProperties": false
+            },
+            "night": {
+              "type": "object",
+              "properties": {
+                "colorTheme": {
+                  "type": "string",
+                  "description": "Color theme name as in workbench.colorTheme. Empty = keep yours."
+                },
+                "iconTheme": {
+                  "type": "string",
+                  "description": "File icon theme id as in workbench.iconTheme (for example vs-minimal, material-icon-theme). Empty = keep yours."
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false,
+          "markdownDescription": "Color theme and file icon theme per mode (`deep`, `play`, `night`). A theme that is not installed is skipped with one warning; your own value stays. Used when `#focus.themeShift#` is on."
+        },
+        "focus.customSound": {
+          "type": "string",
+          "default": "",
+          "description": "An audio file on your computer that Focus can play as \"My sound file\" (for example a chant you own). MP3 or WAV work best. It is played locally and never copied into the extension."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run build",
+    "test": "node --test out/test/*.test.js",
+    "vscode:prepublish": "npm run build",
+    "package": "node scripts/package.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "~1.90.0",
+    "@vscode/vsce": "^4.1.1",
+    "typescript": "^5.6.0"
+  },
+  "icon": "media/icon.png",
+  "extensionPack": [
+    "zhuangtongfa.material-theme",
+    "akamud.vscode-theme-onedark",
+    "PKief.material-icon-theme"
+  ],
+  "galleryBanner": {
+    "color": "#1f2a24",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KalanaHE/focus-vscode-ext.git"
+  },
+  "homepage": "https://github.com/KalanaHE/focus-vscode-ext#readme",
+  "bugs": {
+    "url": "https://github.com/KalanaHE/focus-vscode-ext/issues"
+  }
+}

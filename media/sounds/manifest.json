@@ -1,0 +1,69 @@
+{
+  "clock": {
+    "file": "clock.mp3",
+    "loop": 17.236667,
+    "title": "Grandfather clock, ticking",
+    "page": "https://bigsoundbank.com/grandfather-clock-ticking-s1567.html",
+    "license": "CC0"
+  },
+  "ocean": {
+    "file": "ocean.mp3",
+    "loop": 95,
+    "title": "Small waves, froth and beach",
+    "page": "https://bigsoundbank.com/small-waves-froth-and-beach-s1447.html",
+    "license": "CC0"
+  },
+  "rain": {
+    "file": "rain.mp3",
+    "loop": 78,
+    "title": "Summer rain on terrace",
+    "page": "https://bigsoundbank.com/summer-rain-on-terrace-s1019.html",
+    "license": "CC0"
+  },
+  "stream": {
+    "file": "stream.mp3",
+    "loop": 110,
+    "title": "Mountain stream #1",
+    "page": "https://bigsoundbank.com/mountain-stream-1-s2754.html",
+    "license": "CC0"
+  },
+  "night": {
+    "file": "night.mp3",
+    "loop": 24,
+    "title": "Insect song #4 (at night)",
+    "page": "https://bigsoundbank.com/insect-song-4-s3187.html",
+    "license": "CC0"
+  },
+  "fire": {
+    "file": "fire.mp3",
+    "loop": 130,
+    "title": "Fireplace #3",
+    "page": "https://bigsoundbank.com/fireplace-3-s2855.html",
+    "license": "CC0"
+  },
+  "train": {
+    "file": "train.mp3",
+    "loop": 108,
+    "title": "Car micheline (inside an old railcar)",
+    "page": "https://bigsoundbank.com/car-micheline-s0212.html",
+    "license": "CC0"
+  },
+  "steam": {
+    "file": "steam.mp3",
+    "loop": 78,
+    "title": "Pressure cooker",
+    "page": "https://bigsoundbank.com/pressure-cooker-s0805.html",
+    "license": "CC0"
+  },
+  "trainsea": {
+    "file": "trainsea.mp3",
+    "loop": 108,
+    "title": "Train by the sea: car micheline + sea of the beach of Dellec #2",
+    "page": "https://bigsoundbank.com/car-micheline-s0212.html",
+    "license": "CC0",
+    "pages": [
+      "https://bigsoundbank.com/car-micheline-s0212.html",
+      "https://bigsoundbank.com/sea-of-the-beach-of-dellec-2-s2565.html"
+    ]
+  }
+}

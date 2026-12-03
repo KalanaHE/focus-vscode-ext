@@ -1,0 +1,11 @@
+node_modules/
+out/
+*.vsix
+.vscode-test/
+.DS_Store
+# Local tooling and planning notes (not part of the extension)
+_bmad/
+_bmad-output/
+.agents/
+.claude/
+skills-lock.json

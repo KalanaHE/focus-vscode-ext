@@ -1,0 +1,16 @@
+.vscode/**
+.vscode-test/**
+.claude/**
+.agents/**
+_bmad/**
+_bmad-output/**
+src/**
+out/test/**
+**/*.map
+node_modules/**
+tsconfig.json
+skills-lock.json
+.gitignore
+*.vsix
+scripts/**
+media/guide/**
